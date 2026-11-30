@@ -5,6 +5,7 @@ from .serializers import EventoSerializer, InscripcionSerializer
 
 class EventoViewSet(mixins.ListModelMixin,
                     mixins.CreateModelMixin,
+                    mixins.RetrieveModelMixin,
                     viewsets.GenericViewSet):
     queryset = Evento.objects.filter(activo=True)
     serializer_class = EventoSerializer
